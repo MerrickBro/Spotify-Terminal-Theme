@@ -1,0 +1,15 @@
+[
+  {
+    "name": "MerrickBro Terminal",
+    "description": "Retro CRT terminal theme with the 3270 font, framed panels and colors that follow the album cover.",
+    "preview": "previews/thumbnail.png",
+    "readme": "README.md",
+    "usercss": "user.css",
+    "schemes": "color.ini",
+    "include": ["https://raw.githubusercontent.com/MerrickBro/Spotify-Terminal-Theme/main/theme.js"],
+    "authors": [
+      { "name": "MerrickBro", "url": "https://github.com/MerrickBro" }
+    ],
+    "tags": ["dark", "terminal", "retro", "dynamic", "monospace"]
+  }
+]
