@@ -1,6 +1,6 @@
 # Spotify Terminal Theme
 
-A retro CRT terminal theme for Spotify, built with [Spicetify](https://spicetify.app). It's the Spotify version of my Discord Terminal Theme and is styled after [merrickbro.org](https://merrickbro.org).
+A retro CRT terminal theme for Spotify, built with [Spicetify](https://spicetify.app). It's the Spotify version of my [Discord Terminal Theme](https://github.com/MerrickBro/Discord-Terminal-Theme) and is styled after [merrickbro.org](https://merrickbro.org).
 
 ## Features
 
