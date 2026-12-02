@@ -2,6 +2,8 @@
 
 A retro CRT terminal theme for Spotify, built with [Spicetify](https://spicetify.app). It's the Spotify version of my [Discord Terminal Theme](https://github.com/MerrickBro/Discord-Terminal-Theme) and is styled after [merrickbro.org](https://merrickbro.org).
 
+![Preview](previews/playlist.png)
+
 ## Features
 
 - 3270 terminal font, square corners, framed panels and dashed dividers
@@ -12,6 +14,12 @@ A retro CRT terminal theme for Spotify, built with [Spicetify](https://spicetify
 - Two static color schemes: `Terminal` (blue) and `Terminal-Mint`
 
 ## Install
+
+### Spicetify Marketplace
+
+Search for **MerrickBro Terminal** in the Marketplace's Themes tab and install it.
+
+### Manual
 
 1. Install [Spicetify](https://spicetify.app/docs/getting-started).
 2. Copy `user.css`, `color.ini` and `theme.js` into a new folder named `MerrickBroTerminal` in your Spicetify Themes folder:
