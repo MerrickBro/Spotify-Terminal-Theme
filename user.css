@@ -17,7 +17,7 @@
 /* --== VARIABLES ==-- */
 :root {
   --mb-title: "> MERRICKBRO";
-  --mb-version: "1.2.2";
+  --mb-version: "1.3.0";
 
   --mb-accent: var(--spice-button);
   --mb-accent-rgb: var(--spice-rgb-button);
@@ -38,7 +38,9 @@
   --mb-click-flash: 1;
 
   --player-bar-height: 96px;
-  --mb-cover-blur: 48px;
+  --mb-cover-blur: 18px;
+  --mb-side-opacity: 0.4;
+  --mb-top-opacity: 0.3;
   --mb-cover-brightness: 0.95;
 
   --encore-body-font-stack: var(--mb-font) !important;
@@ -131,6 +133,8 @@ textarea,
 
 .mb-cover-bg {
   --mb-panel-opacity: 0.5;
+  --mb-side: rgba(var(--spice-rgb-main), var(--mb-side-opacity));
+  --mb-top: rgba(var(--spice-rgb-main), var(--mb-top-opacity));
 }
 
 .mb-cover-bg .Root__top-container {
@@ -191,6 +195,32 @@ textarea,
 .Root__now-playing-bar {
   background: var(--mb-panel) !important;
   border-top: 2px solid var(--mb-frame);
+}
+
+.mb-cover-bg :is(.Root__nav-bar, .Root__right-sidebar:not(.Root__right-sidebar-collapsed)) {
+  background: var(--mb-side) !important;
+}
+
+.mb-cover-bg .Root__globalNav {
+  background: var(--mb-top) !important;
+}
+
+.mb-cover-bg :is(
+  .main-navBar-mainNav,
+  .main-yourLibraryX-library,
+  .main-yourLibraryX-libraryContainer,
+  .main-yourLibraryX-header,
+  .Root__right-sidebar-peek,
+  .Root__right-sidebar-overlayWrapper,
+  .Root__right-sidebar-fauxMainViewEnd,
+  .Root__right-sidebar-fauxMainViewEnd > div,
+  .Root__right-sidebar-peekContent,
+  .main-nowPlayingView-container,
+  .main-nowPlayingBar-container,
+  .main-nowPlayingBar-nowPlayingBar
+) {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 /* --== TITLE ==-- */
@@ -259,7 +289,7 @@ textarea,
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
+  bottom: 0;
   height: 2px;
   background: var(--mb-dash) left / 40px 2px repeat-x;
   pointer-events: none;
