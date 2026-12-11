@@ -254,6 +254,19 @@ kbd {
   border-radius: 0 !important;
 }
 
+/* --== WINDOW BUTTONS ==-- */
+.Root__globalNav::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--mb-controls-width, 148px);
+  height: 64px;
+  z-index: 9999;
+  pointer-events: none;
+  backdrop-filter: brightness(2.125);
+}
+
 /* --== TITLE ==-- */
 .main-globalNav-historyButtonsContainer::after {
   content: var(--mb-title) "\00a0\00a0v" var(--mb-version);
@@ -461,6 +474,8 @@ kbd {
 .view-homeShortcutsGrid-shortcut,
 .view-homeShortcutsGrid-imageWrapper,
 .view-homeShortcutsGrid-PlayButtonContainer,
+.main-actionBar-exploreButton,
+.main-actionBar-exploreButton *,
 .main-actionBar-exploreButtonImageWrapper,
 .main-view-container [class*="legacy-box"] {
   border-radius: 0 !important;
