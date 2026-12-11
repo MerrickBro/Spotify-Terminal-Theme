@@ -392,6 +392,7 @@ kbd {
 [class*="-overflow-button"] > button {
   border-radius: 0 !important;
   background: transparent !important;
+  backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px var(--mb-frame) !important;
 }
 
@@ -434,14 +435,17 @@ kbd {
 }
 
 /* --== CARDS ==-- */
-.main-card-card {
-  background: rgba(var(--spice-rgb-card), 0.55) !important;
+.main-card-card,
+.main-card-cardContainer {
+  border-radius: 0 !important;
+  background: transparent !important;
   box-shadow: inset 0 0 0 1px var(--mb-frame);
   transition: box-shadow 120ms ease-out;
 }
 
-.main-card-card:hover {
-  background: rgba(var(--spice-rgb-main), 0.9) !important;
+.main-card-card:hover,
+.main-card-cardContainer:hover {
+  background: rgba(var(--mb-accent-rgb), 0.08) !important;
   box-shadow: inset 0 0 0 1px var(--mb-accent);
 }
 
@@ -454,9 +458,22 @@ kbd {
   color: var(--mb-accent);
 }
 
+.view-homeShortcutsGrid-shortcut,
+.view-homeShortcutsGrid-imageWrapper,
+.view-homeShortcutsGrid-PlayButtonContainer,
+.main-actionBar-exploreButtonImageWrapper,
+.main-view-container [class*="legacy-box"] {
+  border-radius: 0 !important;
+}
+
+.view-homeShortcutsGrid-imageWrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
 .view-homeShortcutsGrid-main {
   border-radius: 0 !important;
-  background: rgba(var(--spice-rgb-card), 0.55) !important;
+  background: transparent !important;
   box-shadow: inset 0 0 0 1px var(--mb-frame);
 }
 
