@@ -17,7 +17,7 @@
 /* --== VARIABLES ==-- */
 :root {
   --mb-title: "> MERRICKBRO";
-  --mb-version: "1.3.0";
+  --mb-version: "1.4.0";
 
   --mb-accent: var(--spice-button);
   --mb-accent-rgb: var(--spice-rgb-button);
@@ -39,8 +39,7 @@
 
   --player-bar-height: 96px;
   --mb-cover-blur: 18px;
-  --mb-side-opacity: 0.4;
-  --mb-top-opacity: 0.3;
+  --mb-cover-opacity: 0.55;
   --mb-cover-brightness: 0.95;
 
   --encore-body-font-stack: var(--mb-font) !important;
@@ -58,6 +57,14 @@
   --background-tinted-base: rgba(var(--mb-accent-rgb), 0.08) !important;
   --background-tinted-highlight: rgba(var(--mb-accent-rgb), 0.14) !important;
   --decorative-subdued: var(--mb-frame) !important;
+}
+
+/* --== PANEL SURFACES ==-- */
+:is(.Root__globalNav, .Root__nav-bar, .Root__main-view, .Root__right-sidebar, .Root__now-playing-bar),
+:is(.Root__globalNav, .Root__nav-bar, .Root__main-view, .Root__right-sidebar, .Root__now-playing-bar) .encore-base-set {
+  --background-base: transparent !important;
+  --background-elevated-base: transparent !important;
+  --background-tinted-base: transparent !important;
 }
 
 /* --== BASE ==-- */
@@ -128,13 +135,13 @@ textarea,
 
 /* --== BACKGROUND ==-- */
 .Root__top-container {
-  background: var(--spice-main) var(--mb-background-image) center / cover no-repeat;
+  background:
+    linear-gradient(var(--mb-panel), var(--mb-panel)),
+    var(--spice-main) var(--mb-background-image) center / cover no-repeat;
 }
 
 .mb-cover-bg {
-  --mb-panel-opacity: 0.5;
-  --mb-side: rgba(var(--spice-rgb-main), var(--mb-side-opacity));
-  --mb-top: rgba(var(--spice-rgb-main), var(--mb-top-opacity));
+  --mb-panel-opacity: var(--mb-cover-opacity);
 }
 
 .mb-cover-bg .Root__top-container {
@@ -155,6 +162,13 @@ textarea,
 
 .Root__top-container > #mb-cover-bg {
   grid-area: unset;
+}
+
+#mb-cover-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mb-panel);
 }
 
 .Root__top-container::after {
@@ -193,19 +207,27 @@ textarea,
 }
 
 .Root__now-playing-bar {
-  background: var(--mb-panel) !important;
   border-top: 2px solid var(--mb-frame);
 }
 
-.mb-cover-bg :is(.Root__nav-bar, .Root__right-sidebar:not(.Root__right-sidebar-collapsed)) {
-  background: var(--mb-side) !important;
-}
-
-.mb-cover-bg .Root__globalNav {
-  background: var(--mb-top) !important;
-}
-
-.mb-cover-bg :is(
+:is(
+  .Root__globalNav,
+  .Root__nav-bar,
+  .Root__main-view,
+  .Root__right-sidebar,
+  .Root__now-playing-bar,
+  .Root__nav-bar > div,
+  .Root__main-view > div,
+  .Root__right-sidebar > div,
+  .Root__right-sidebar aside,
+  .Root__right-sidebar aside > div,
+  .Root__right-sidebar aside > div > div,
+  .main-view-container,
+  .main-view-container__scroll-node,
+  .main-view-container__scroll-node-child,
+  .main-nowPlayingView-content,
+  .main-nowPlayingView-contextItemInfo,
+  .queue-queuePage-queuePage,
   .main-navBar-mainNav,
   .main-yourLibraryX-library,
   .main-yourLibraryX-libraryContainer,
@@ -221,6 +243,28 @@ textarea,
 ) {
   background: transparent !important;
   background-color: transparent !important;
+}
+
+.main-yourLibraryX-library,
+.Root__right-sidebar-overlayWrapper,
+.Root__right-sidebar aside,
+.main-trackList-trackList,
+[data-encore-id="tabPanel"],
+kbd {
+  border-radius: 0 !important;
+}
+
+/* --== WINDOW BUTTONS ==-- */
+.Root__globalNav::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--mb-controls-width, 148px);
+  height: 64px;
+  z-index: 9999;
+  pointer-events: none;
+  backdrop-filter: brightness(2.125);
 }
 
 /* --== TITLE ==-- */
@@ -281,6 +325,10 @@ textarea,
   position: relative;
 }
 
+.main-actionBar-ActionBar {
+  margin-bottom: 10px;
+}
+
 .main-shelf-titleWrapper::after,
 .main-actionBar-ActionBar::after,
 .main-yourLibraryX-header::after,
@@ -301,55 +349,65 @@ textarea,
   border-bottom-color: rgba(var(--mb-accent-rgb), 0.2) !important;
 }
 
-/* --== LIBRARY ==-- */
-.main-yourLibraryX-listItem > div {
-  border-radius: 0 !important;
+.main-trackList-trackListHeaderStuck.main-trackList-trackListHeader {
+  background: rgba(var(--spice-rgb-main), 0.8) !important;
+  backdrop-filter: blur(12px);
 }
 
-.main-yourLibraryX-listItem > div:hover {
+/* --== LIBRARY ==-- */
+:is(.Root__nav-bar, .Root__right-sidebar) [class*="legacy-box--interactive"] {
+  border-radius: 0 !important;
   background: transparent !important;
+}
+
+:is(.Root__nav-bar, .Root__right-sidebar) [class*="legacy-box--interactive"]:hover {
   box-shadow: inset 0 0 0 1px rgba(var(--mb-accent-rgb), 0.45);
 }
 
-.main-yourLibraryX-listItem [aria-selected="true"],
-.main-yourLibraryX-listItem [aria-current="page"] {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 2px var(--mb-accent);
+:is(.Root__nav-bar, .Root__right-sidebar) [class*="legacy-box--tinted"] {
+  background: rgba(var(--mb-accent-rgb), 0.12) !important;
+  box-shadow: inset 0 0 0 1px var(--mb-accent) !important;
 }
 
-.main-yourLibraryX-listRowTitleLink,
-.main-yourLibraryX-listItem [aria-current="page"] .main-yourLibraryX-listRowTitleLink {
+.main-yourLibraryX-listRowTitleLink {
   color: var(--mb-accent);
 }
 
-.main-yourLibraryX-listItem > div:hover .main-yourLibraryX-listRowTitleLink::after {
-  content: "_";
-  margin-left: 2px;
-  animation: mbBlink 1s steps(1, end) infinite;
-}
-
-.main-yourLibraryX-filters button,
-.main-home-filterChipsSection button {
-  text-transform: uppercase;
-}
-
-.main-yourLibraryX-filters button span,
-.main-home-filterChipsSection button span {
+.x-entityImage-imageContainer,
+.x-entityImage-imageContainer > div {
+  border-radius: 0 !important;
   background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--mb-frame);
+  box-shadow: none !important;
+}
+
+.x-entityImage-imageContainer {
+  box-shadow: inset 0 0 0 1px var(--mb-frame) !important;
+}
+
+[data-encore-id="chip"] {
+  text-transform: uppercase;
   color: var(--mb-text) !important;
 }
 
-.main-yourLibraryX-filters button[aria-checked="true"] span,
-.main-home-filterChipsSection button[aria-checked="true"] span {
-  box-shadow: inset 0 0 0 1px var(--mb-accent);
+[data-encore-id="chip"][aria-checked="true"],
+[data-encore-id="chip"][aria-checked="true"]:hover {
   color: var(--mb-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--mb-accent) !important;
 }
 
-.main-yourLibraryX-filters button span::before,
-.main-home-filterChipsSection button span::before { content: "[\00a0"; }
-.main-yourLibraryX-filters button span::after,
-.main-home-filterChipsSection button span::after { content: "\00a0]"; }
+[data-encore-id="chip"] > :is(.encore-bright-accent-set, .encore-inverted-light-set) {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+.search-searchCategory-carouselButton,
+[class*="-overflow-button"] > button {
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px var(--mb-frame) !important;
+}
 
 /* --== TRACK LIST ==-- */
 .main-trackList-trackListRow {
@@ -390,14 +448,17 @@ textarea,
 }
 
 /* --== CARDS ==-- */
-.main-card-card {
-  background: rgba(var(--spice-rgb-card), 0.55) !important;
+.main-card-card,
+.main-card-cardContainer {
+  border-radius: 0 !important;
+  background: transparent !important;
   box-shadow: inset 0 0 0 1px var(--mb-frame);
   transition: box-shadow 120ms ease-out;
 }
 
-.main-card-card:hover {
-  background: rgba(var(--spice-rgb-main), 0.9) !important;
+.main-card-card:hover,
+.main-card-cardContainer:hover {
+  background: rgba(var(--mb-accent-rgb), 0.08) !important;
   box-shadow: inset 0 0 0 1px var(--mb-accent);
 }
 
@@ -410,9 +471,24 @@ textarea,
   color: var(--mb-accent);
 }
 
+.view-homeShortcutsGrid-shortcut,
+.view-homeShortcutsGrid-imageWrapper,
+.view-homeShortcutsGrid-PlayButtonContainer,
+.main-actionBar-exploreButton,
+.main-actionBar-exploreButton *,
+.main-actionBar-exploreButtonImageWrapper,
+.main-view-container [class*="legacy-box"] {
+  border-radius: 0 !important;
+}
+
+.view-homeShortcutsGrid-imageWrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
 .view-homeShortcutsGrid-main {
   border-radius: 0 !important;
-  background: rgba(var(--spice-rgb-card), 0.55) !important;
+  background: transparent !important;
   box-shadow: inset 0 0 0 1px var(--mb-frame);
 }
 
@@ -421,19 +497,46 @@ textarea,
 }
 
 /* --== BUTTONS ==-- */
+[data-encore-id^="button"],
+[data-encore-id^="button"] > span,
+[data-encore-id="chip"],
+[data-encore-id="chip"] > span {
+  border-radius: 0 !important;
+}
+
 .main-playButton-PlayButton button > span,
 .main-playButton-PlayButton > span,
-.main-playPauseButton-button {
-  background: var(--spice-main) !important;
+.main-playPauseButton-button,
+[data-encore-id="buttonPrimary"] > span,
+:is(button, a, [role="checkbox"]) > :is(.encore-bright-accent-set, .encore-inverted-light-set) {
+  --background-base: transparent;
+  --background-highlight: var(--mb-accent);
+  --background-press: var(--mb-accent);
+  --text-base: var(--mb-accent);
+  --essential-base: var(--mb-accent);
+  background: transparent !important;
   color: var(--mb-accent) !important;
   box-shadow: inset 0 0 0 2px var(--mb-accent) !important;
 }
 
 .main-playButton-PlayButton:hover button > span,
 .main-playButton-PlayButton:hover > span,
-.main-playPauseButton-button:hover {
+.main-playPauseButton-button:hover,
+[data-encore-id="buttonPrimary"]:hover > span,
+:is(button, a, [role="checkbox"]):hover > :is(.encore-bright-accent-set, .encore-inverted-light-set) {
   background: var(--mb-accent) !important;
   color: var(--spice-main) !important;
+}
+
+[data-encore-id="buttonSecondary"],
+[data-encore-id="chip"] {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--mb-frame) !important;
+}
+
+[data-encore-id="buttonSecondary"]:hover,
+[data-encore-id="chip"]:hover {
+  box-shadow: inset 0 0 0 1px var(--mb-accent) !important;
 }
 
 .main-shuffleButton-active,
@@ -463,8 +566,7 @@ input {
 .main-globalNav-searchInputContainer input,
 .x-searchInput-searchInputInput {
   padding: 6px 10px 6px 48px;
-  background: rgba(var(--spice-rgb-main), 0.85) !important;
-  backdrop-filter: blur(12px);
+  background: transparent !important;
   box-shadow: inset 0 0 0 1px var(--mb-frame) !important;
 }
 

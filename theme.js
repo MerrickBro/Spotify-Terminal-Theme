@@ -176,6 +176,14 @@
     }
   }
 
+  // -= Window Buttons =-
+  function sizeControls() {
+    const width = Math.ceil(135 / window.devicePixelRatio);
+    document.documentElement.style.setProperty("--mb-controls-width", width + "px");
+  }
+
+  sizeControls();
+  window.addEventListener("resize", sizeControls);
   document.documentElement.classList.toggle("mb-cover-bg", COVER_BACKGROUND);
   Spicetify.Player.addEventListener("songchange", update);
   new MutationObserver(() => {
