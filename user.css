@@ -17,7 +17,7 @@
 /* --== VARIABLES ==-- */
 :root {
   --mb-title: "> MERRICKBRO";
-  --mb-version: "1.4.1";
+  --mb-version: "1.4.2";
 
   --mb-accent: var(--spice-button);
   --mb-accent-rgb: var(--spice-rgb-button);
@@ -746,6 +746,26 @@ span.artist-artistVerifiedBadge-badge svg:nth-child(1) {
 .main-entityHeader-container.main-entityHeader-withBackgroundImage {
   height: auto;
   min-height: 40vh;
+}
+
+/* The banner photo sits behind the page, so it scrolls away with the header */
+.before-scroll-node > div:has(> [data-testid="background-image"]) {
+  animation: mb-banner-scroll linear both;
+  animation-timeline: --main-view-scroll;
+  animation-range: 0 100vh;
+}
+
+@keyframes mb-banner-scroll {
+  to { transform: translateY(-100vh); }
+}
+
+.before-scroll-node [data-testid="background-image"] + div::after,
+.before-scroll-node [data-testid="overscroll-background"] {
+  display: none;
+}
+
+.main-topBar-container:has(.main-entityHeader-topbarContentFadeIn) .main-topBar-background {
+  backdrop-filter: blur(24px);
 }
 
 .main-entityHeader-withBackgroundImage .main-entityHeader-headerText {
