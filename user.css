@@ -17,7 +17,7 @@
 /* --== VARIABLES ==-- */
 :root {
   --mb-title: "> MERRICKBRO";
-  --mb-version: "1.4.0";
+  --mb-version: "1.4.1";
 
   --mb-accent: var(--spice-button);
   --mb-accent-rgb: var(--spice-rgb-button);
@@ -741,12 +741,6 @@ span.artist-artistVerifiedBadge-badge svg:nth-child(1) {
 .main-entityHeader-background.main-entityHeader-gradient {
   opacity: 0.3;
   filter: grayscale(0.6);
-}
-
-.main-entityHeader-container.main-entityHeader-withBackgroundImage,
-.main-entityHeader-background,
-.main-entityHeader-background.main-entityHeader-overlay:after {
-  height: 100vh;
 }
 
 .main-entityHeader-withBackgroundImage .main-entityHeader-headerText {
